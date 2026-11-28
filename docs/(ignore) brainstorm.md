@@ -173,6 +173,6 @@ Resist making each of these a full `[app]` with its own UI. The win is that they
 | `aegis` | Aegis #1 | — | not started |
 | `herald` | Herald #5 | — | not started |
 | `oracle` | Mana #21, Oracle #7 | — | not started |
-| `grimoire` | Grimoire #2, Atlas #14 | — | not started |
+| `grimoire` | Grimoire #2, Atlas #14 | [TheWizardOz3/Grimoire](https://github.com/TheWizardOz3/Grimoire) | bootstrapped 2026-11-28 |
 | `loom` | Loom #6, Gatekeeper #8 | — | not started |
 | *(demand-pulled)* | Tollgate #4, Scry #9 + Tracer #15, Ledger #10 + Intake #13, Scribe #12, Quill #11 (likely a composition, not a repo) | — | — |
