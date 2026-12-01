@@ -95,7 +95,7 @@ Every workflow lives in `.claude/skills/`. Each is **user-invocable as a slash c
 | `/implement` | Implement **one** atomic task from a planned feature. Human-gated checkpoint at the end. |
 | `/build` | End-to-end orchestrator: `/plan → /implement (per task) → /test`, each phase delegated to a fresh subagent so the main thread's context stays clean. Use for simple-to-medium work where you want one shot. |
 | `/test` | Feature-level testing pass. Runs existing tests, writes new ones, browser-verifies UI via `/agent-browser`. |
-| `/ship` | Finalize a feature: lint, type-check, delegate to built-in `/simplify` and `/security-review`, run the `doc-updater` agent, conventional commit. |
+| `/ship-it` | Finalize a feature: lint, type-check, delegate to built-in `/simplify` and `/security-review`, run the `doc-updater` agent, conventional commit. |
 | `/end-session` | Per-session housekeeping. Confirms docs are current, captures decisions, leaves a clean handoff. |
 | `/new-project` | Interactive bootstrap (run once per project). |
 | `/debug` | Root-cause-first debugging methodology — reproduce, hypothesize, test one variable at a time. |
@@ -114,7 +114,7 @@ The one **project-specific** agent:
 
 | Agent | Purpose |
 |-------|---------|
-| [`doc-updater`](.claude/agents/doc-updater.md) | Takes a git diff plus a one-line summary and applies brevity-enforced updates to `changelog.md`, `project_status.md`, and (when warranted) `decision_log.md`. Invoked by `/ship` and by the `doc-sync-check` hook. |
+| [`doc-updater`](.claude/agents/doc-updater.md) | Takes a git diff plus a one-line summary and applies brevity-enforced updates to `changelog.md`, `project_status.md`, and (when warranted) `decision_log.md`. Invoked by `/ship-it` and by the `doc-sync-check` hook. |
 
 ### Hooks
 
@@ -134,7 +134,7 @@ In addition, `settings.json` declares a `permissions.deny` list mirroring the sa
 The template treats docs as **part of completing the work, not a separate task**. The mechanics:
 
 - `/plan` — creates `docs/Features/<name>.md`, marks the feature **In Progress** in `project_status.md`.
-- `/ship` — at the end of a feature, invokes the `doc-updater` agent to write a 1–2 line `changelog.md` entry, move the feature to **Completed**, and (only when warranted) add a `decision_log.md` entry with an **AI Instructions** block per [AGENTS.md §11.2](AGENTS.md#112-documentation-standards).
+- `/ship-it` — at the end of a feature, invokes the `doc-updater` agent to write a 1–2 line `changelog.md` entry, move the feature to **Completed**, and (only when warranted) add a `decision_log.md` entry with an **AI Instructions** block per [AGENTS.md §11.2](AGENTS.md#112-documentation-standards).
 - `/end-session` — sweeps for missed updates and decisions before handoff. No separate session-report file — everything goes into the existing docs.
 - `doc-sync-check.sh` — surfaces missed updates as a soft reminder (never a block).
 
@@ -163,11 +163,11 @@ Beyond shipping the app, the template can produce marketing collateral and (opti
 
 ### Workflow at a glance
 
-1. Build the app first (`/new-project` → `/plan` → `/build` → `/ship`).
+1. Build the app first (`/new-project` → `/plan` → `/build` → `/ship-it`).
 2. Install the plugin once per machine (see prerequisites). Restart the session so skills load.
 3. Run [`/marketing-context`](.claude/skills/marketing-context/SKILL.md) to generate `.agents/product-marketing-context.md`.
 4. Describe a marketing task; Claude invokes the matching plugin skill. Outputs land in `marketing/`.
-5. Optional: scaffold `apps/marketing/`, build it with `/build`, review it with `/ux-review`, ship it with `/ship`.
+5. Optional: scaffold `apps/marketing/`, build it with `/build`, review it with `/ux-review`, ship it with `/ship-it`.
 
 Re-run `/marketing-context` whenever your product or positioning shifts — it's idempotent and surfaces drift section by section. Full workflow detail in [AGENTS.md §16](AGENTS.md#16-marketing-workflow).
 

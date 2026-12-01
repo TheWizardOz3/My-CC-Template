@@ -29,7 +29,7 @@ Do not load the full codebase. Do not load other features' docs.
 - **Search before you write** — if a utility/helper might already exist, grep for it. Reuse over rebuild (AGENTS.md §10.2).
 - Keep the change minimal and focused on this task only. No drive-by refactors.
 - No tests in this step — those land in `/test` for the whole feature.
-- No documentation updates here — those land in `/ship`.
+- No documentation updates here — those land in `/ship-it`.
 
 ---
 
@@ -57,7 +57,7 @@ Update the task's checkbox in `docs/Features/<feature-name>.md` to `[x]`. Do not
 ## Constraints
 
 - **One task per invocation.** Do not chain into the next task without explicit user go-ahead.
-- **No docs.** Don't update `changelog.md`, `project_status.md`, `decision_log.md`, or `architecture.md` here — `/ship` handles those.
+- **No docs.** Don't update `changelog.md`, `project_status.md`, `decision_log.md`, or `architecture.md` here — `/ship-it` handles those.
 - **No commits.** Don't `git add` or `git commit`. The user decides when to commit.
 - **No tests written here.** Implementation only. Tests are a single `/test` pass after the feature is done.
 - If the task is blocked (missing dep, ambiguous spec, broken upstream), stop and surface the blocker — don't paper over it.

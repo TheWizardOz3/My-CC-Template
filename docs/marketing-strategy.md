@@ -2,7 +2,7 @@
 
 **Last Updated**: {{YYYY-MM-DD}}
 
-> Rolling marketing notes — counterpart to [`project_status.md`](project_status.md), but marketing-focused. Updated by `/ship` (via `doc-updater`) when changes touch [`../marketing/`](../marketing/) or `../apps/marketing/`. For positioning and audience details that every marketing skill reads, see [`../.agents/product-marketing-context.md`](../.agents/product-marketing-context.md).
+> Rolling marketing notes — counterpart to [`project_status.md`](project_status.md), but marketing-focused. Updated by `/ship-it` (via `doc-updater`) when changes touch [`../marketing/`](../marketing/) or `../apps/marketing/`. For positioning and audience details that every marketing skill reads, see [`../.agents/product-marketing-context.md`](../.agents/product-marketing-context.md).
 
 ---
 

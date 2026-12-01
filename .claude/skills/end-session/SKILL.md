@@ -1,12 +1,12 @@
 ---
 name: end-session
-description: "Wrap up a work session: ensure docs are current, capture any decisions made during the session, leave clean handoff state. Triggers on 'end session', 'wrap up', 'wrap things up', 'close out', or /end-session. Do NOT use mid-feature — that's /ship. Do NOT use for per-feature finalization."
+description: "Wrap up a work session: ensure docs are current, capture any decisions made during the session, leave clean handoff state. Triggers on 'end session', 'wrap up', 'wrap things up', 'close out', or /end-session. Do NOT use mid-feature — that's /ship-it. Do NOT use for per-feature finalization."
 user-invocable: true
 ---
 
 # End Session
 
-Session-scoped housekeeping. Different from `/ship` (which finalizes one feature) — `/end-session` makes sure the **whole session** lands cleanly: docs current, decisions captured, handoff explicit. No new files. Updates `docs/changelog.md`, `docs/project_status.md`, `docs/decision_log.md` only.
+Session-scoped housekeeping. Different from `/ship-it` (which finalizes one feature) — `/end-session` makes sure the **whole session** lands cleanly: docs current, decisions captured, handoff explicit. No new files. Updates `docs/changelog.md`, `docs/project_status.md`, `docs/decision_log.md` only.
 
 Run all phases inline. Present a consolidated handoff at the end.
 
@@ -25,7 +25,7 @@ For every meaningful code change (not pure-`.md`, not test-only):
 - Is `docs/changelog.md` updated? If not, add a 1–2 line entry.
 - Is `docs/project_status.md` reflective of current state? Update In Progress / Completed lists.
 
-If `/ship` already ran for these features this session, doc updates likely happened — verify, don't duplicate.
+If `/ship-it` already ran for these features this session, doc updates likely happened — verify, don't duplicate.
 
 ---
 
@@ -45,7 +45,7 @@ If no decisions were made: skip this phase. Note "No decisions to log" in the ha
 
 Quick scan for things that would surprise next session:
 
-- Uncommitted changes? Either commit them (via `/ship` if they're a feature) or note them in the handoff.
+- Uncommitted changes? Either commit them (via `/ship-it` if they're a feature) or note them in the handoff.
 - WIP feature not finished? Make sure `docs/project_status.md` says so explicitly, with the next concrete step.
 - Failing tests left red? Surface in handoff — don't paper over.
 - TODO/FIXME left in code without a ticket? Either ticket it or remove it.
@@ -74,5 +74,5 @@ End with one of two statuses, stated directly:
 - **No new files.** Use existing `changelog.md` / `decision_log.md` / `project_status.md`.
 - **No session report file.** The handoff lives in conversation, not on disk.
 - **Brevity over completeness.** A 2-line changelog entry is better than a 2-paragraph one.
-- **Don't re-do `/ship` work.** If the session's features already shipped, the docs are already updated — verify, then move on.
-- **Don't commit on behalf of `/ship`.** Per-feature commits belong to `/ship`. `/end-session` may commit a small doc-only cleanup if needed, but only with explicit user approval.
+- **Don't re-do `/ship-it` work.** If the session's features already shipped, the docs are already updated — verify, then move on.
+- **Don't commit on behalf of `/ship-it`.** Per-feature commits belong to `/ship-it`. `/end-session` may commit a small doc-only cleanup if needed, but only with explicit user approval.
