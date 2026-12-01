@@ -116,7 +116,7 @@ touch "$FLAG"
   echo
   echo "Per AGENTS.md §11, before ending the session:"
   if [[ "$DEV_REMINDER_NEEDED" -eq 1 ]]; then
-    echo "  - If a feature shipped: invoke /ship (delegates to doc-updater agent)"
+    echo "  - If a feature shipped: invoke /ship-it (delegates to doc-updater agent)"
     echo "  - If mid-flight: add a 1-2 line entry to docs/changelog.md and update docs/project_status.md"
     echo "  - If decisions were made: append to docs/decision_log.md"
   fi

@@ -1,6 +1,6 @@
 ---
 name: test
-description: "Feature-level testing pass: run existing tests, write new ones for what just shipped, browser-verify UI changes. Triggers on 'test the X feature', 'write tests for X', 'verify X', or /test. Runs after /implement is done for all tasks in a feature, before /ship. Do NOT use for unit-test-as-you-go (that belongs in /implement only when explicitly requested)."
+description: "Feature-level testing pass: run existing tests, write new ones for what just shipped, browser-verify UI changes. Triggers on 'test the X feature', 'write tests for X', 'verify X', or /test. Runs after /implement is done for all tasks in a feature, before /ship-it. Do NOT use for unit-test-as-you-go (that belongs in /implement only when explicitly requested)."
 user-invocable: true
 ---
 
@@ -72,13 +72,13 @@ End with a clear status:
 > - New tests added: <count> in `<paths>`
 > - Coverage: <criteria covered / criteria total>
 > - Browser check: <pass / N/A / skipped>
-> Ready to `/ship`?
+> Ready to `/ship-it`?
 
 ---
 
 ## Constraints
 
 - **No commits.** Don't `git add` or `git commit`.
-- **No doc updates.** `/ship` handles changelog/project_status/decision_log.
+- **No doc updates.** `/ship-it` handles changelog/project_status/decision_log.
 - **No code changes outside tests** unless a regression forces a fix — and if so, surface that fix explicitly in the report. The feature was supposed to be done.
 - If acceptance criteria can't be tested as written (ambiguous, untestable), say so — don't fake a passing test.

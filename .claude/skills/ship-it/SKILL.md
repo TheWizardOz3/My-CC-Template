@@ -1,12 +1,12 @@
 ---
-name: ship
-description: "Finalize a completed feature: lint, type-check, simplify pass, security review, doc updates, conventional commit. Triggers on 'ship X', 'finalize X', 'wrap up the X feature', or /ship. Runs after /test is green. Do NOT use to end a session — that's /end-session. Do NOT use mid-implementation."
+name: ship-it
+description: "Finalize a completed feature: lint, type-check, simplify pass, security review, doc updates, conventional commit. Triggers on 'ship X', 'finalize X', 'wrap up the X feature', or /ship-it. Runs after /test is green. Do NOT use to end a session — that's /end-session. Do NOT use mid-implementation."
 user-invocable: true
 ---
 
 # Ship
 
-Per-feature finalize. Lint, simplify, security review, docs, commit. Delegates the heavy lifting to built-in skills and the `doc-updater` agent — `/ship` is the orchestrator.
+Per-feature finalize. Lint, simplify, security review, docs, commit. Delegates the heavy lifting to built-in skills and the `doc-updater` agent — `/ship-it` is the orchestrator.
 
 **Input:** feature name. Infer from `docs/project_status.md` (in-progress feature) if not given.
 
@@ -78,7 +78,7 @@ End with:
 > Shipped <feature-name>.
 > - Commit: `<hash>` `<subject>`
 > - Docs updated: changelog, project_status<, decision_log, architecture if applicable>
-> - Next: `/ship` another feature, `/plan` new work, or `/end-session` to wrap.
+> - Next: `/ship-it` another feature, `/plan` new work, or `/end-session` to wrap.
 
 ---
 

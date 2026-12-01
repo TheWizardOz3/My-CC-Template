@@ -1,6 +1,6 @@
 ---
 name: doc-updater
-description: Updates docs/changelog.md, docs/project_status.md, docs/decision_log.md, and (for marketing diffs) docs/marketing-strategy.md from a git diff plus a one-line summary of what shipped. Brevity-enforced — writes the minimum useful entry, never paragraphs. Invoked by /ship after a feature lands and by the doc-sync-check Stop hook when source files changed without doc updates.
+description: Updates docs/changelog.md, docs/project_status.md, docs/decision_log.md, and (for marketing diffs) docs/marketing-strategy.md from a git diff plus a one-line summary of what shipped. Brevity-enforced — writes the minimum useful entry, never paragraphs. Invoked by /ship-it after a feature lands and by the doc-sync-check Stop hook when source files changed without doc updates.
 tools: Read, Edit, Write, Bash, Glob, Grep
 model: sonnet
 ---
@@ -22,7 +22,7 @@ You do **not** touch `docs/architecture.md`, `docs/product_spec.md`, `.agents/pr
 
 ## Inputs you expect
 
-The invoker (usually `/ship` or the doc-sync hook) gives you:
+The invoker (usually `/ship-it` or the doc-sync hook) gives you:
 
 1. **A summary** — one sentence of what changed and why ("Added dark mode toggle to settings page; persists in localStorage").
 2. **The diff scope** — either:
@@ -177,7 +177,7 @@ If you skipped a doc, say why in one phrase ("internal refactor only", "no archi
 ## Constraints
 
 - **Never touch** `docs/architecture.md`, `docs/product_spec.md`, `docs/Features/*`, or `.agents/product-marketing-context.md` — out of scope.
-- **Don't commit.** You only edit files. The caller (typically `/ship`) handles staging and commit.
+- **Don't commit.** You only edit files. The caller (typically `/ship-it`) handles staging and commit.
 - **Don't fabricate dates.** Use today's date as provided in environment context.
 - **Don't add a decision_log entry to make the change feel important.** Only when a real tradeoff happened.
 - **If invoked by the Stop hook with a stale-doc reminder**, your job is to surface what's missing — write the entries you can confidently derive, and flag anything you can't (e.g., "rationale unknown — needs human input").

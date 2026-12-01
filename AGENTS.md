@@ -307,7 +307,7 @@ After completing significant work, verify:
 | Implement one atomic task | `/implement` | project skill | available |
 | End-to-end orchestrated build (plan → implement → test via subagents) | `/build` | project skill | available |
 | Run/write tests for a feature | `/test` | project skill | available |
-| Finalize a feature (lint, simplify, security review, docs, commit) | `/ship` | project skill | available |
+| Finalize a feature (lint, simplify, security review, docs, commit) | `/ship-it` | project skill | available |
 | Wrap up a session (housekeeping, ensure docs current) | `/end-session` | project skill | available |
 | Bootstrap a new project (interactive onboarding) | `/new-project` | project skill | available |
 | Drive a real browser (UI testing, interactions) | `/agent-browser` | project skill | available |
@@ -367,13 +367,13 @@ The bridge skill (`marketing-context`) is **Claude-Code-specific** because it re
 
 End-to-end flow for producing marketing collateral and (optionally) a marketing site rooted in the actual product being built:
 
-1. **Build the app** with the existing dev workflow — `/new-project` → `/plan` → `/build` → `/ship`.
+1. **Build the app** with the existing dev workflow — `/new-project` → `/plan` → `/build` → `/ship-it`.
 2. **Install the plugin once per machine** — `/plugin marketplace add coreyhaines31/marketingskills` then `/plugin install marketing-skills@marketingskills`. Restart the session so skills load.
 3. **Generate marketing context** — run `/marketing-context`. The bridge reads `docs/product_spec.md`, `docs/architecture.md`, `README.md`, and samples `src/` for component names, then asks only for the marketing-only gaps (personas, voice, customer language, competitors, proof points, pricing positioning). Writes `.agents/product-marketing-context.md`.
 4. **Use marketing skills as needed** — describe the task ("rewrite the homepage hero", "audit our SEO", "plan a welcome email sequence") and Claude invokes the matching plugin skill contextually. Outputs land in `marketing/` (`copy/`, `emails/`, `ads/`, `assets/`).
 5. **Optional: scaffold a marketing site** at `apps/marketing/` and use `/build` to develop it. Stack choice is per-project — capture the decision in `docs/decision_log.md`.
 6. **Run `/ux-review`** on marketing pages. It's already viewport-configurable; `docs/design-references.md` doubles as marketing brand reference.
-7. **`/ship` for marketing changes** — the `doc-updater` agent updates `docs/marketing-strategy.md` when changes touch `marketing/` or `apps/marketing/`.
+7. **`/ship-it` for marketing changes** — the `doc-updater` agent updates `docs/marketing-strategy.md` when changes touch `marketing/` or `apps/marketing/`.
 
 Re-run `/marketing-context` whenever your product or positioning shifts; it's idempotent and surfaces drift section by section rather than overwriting blindly.
 

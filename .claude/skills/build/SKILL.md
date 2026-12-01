@@ -95,7 +95,7 @@ Once all implementation tasks return clean, dispatch one `general-purpose` test 
 > Invoke the `/test` skill for feature `<feature-name>` (see `docs/Features/<feature-name>.md`).
 >
 > Follow `/test` exactly, with these orchestration overrides:
-> - **Skip the closing "Ready to `/ship`?" prompt.** Return the structured summary below instead.
+> - **Skip the closing "Ready to `/ship-it`?" prompt.** Return the structured summary below instead.
 > - All other `/test` constraints stand: no commits, no doc updates, cost guard on paid APIs.
 >
 > Return:
@@ -118,9 +118,9 @@ Present a consolidated report:
 > - Files changed: <count> across <list>
 > - Tests: <new count> added, full suite green
 > - Browser check: <status>
-> Ready to `/ship` from a clean context.
+> Ready to `/ship-it` from a clean context.
 
-**Do not run `/ship` automatically.** `/ship` involves git operations and human judgment on commits — it's a separate explicit step.
+**Do not run `/ship-it` automatically.** `/ship-it` involves git operations and human judgment on commits — it's a separate explicit step.
 
 ---
 
@@ -143,5 +143,5 @@ Present a consolidated report:
 - **Skills own their phase logic.** `/build` only owns orchestration deltas: which agent runs which skill, the structured-return overrides, and the human gate. If `/plan`, `/implement`, or `/test` change their conventions, `/build` inherits the change for free.
 - **Plan approval is the only auto-gate.** Other gates fire only on failure (blocker, lint fail, regression, cost guard).
 - **Sequential implementation.** Do not parallelize tasks — order matters.
-- **No commits, no pushes.** `/ship` handles those. Doc updates beyond what the underlying skills already do (feature doc creation, task checkboxes) are also `/ship`'s job.
-- **No `/ship` chaining.** End at the handoff. The user runs `/ship` deliberately.
+- **No commits, no pushes.** `/ship-it` handles those. Doc updates beyond what the underlying skills already do (feature doc creation, task checkboxes) are also `/ship-it`'s job.
+- **No `/ship-it` chaining.** End at the handoff. The user runs `/ship-it` deliberately.

@@ -73,5 +73,5 @@ Don't read standards files (`docs/standards/*`) at plan time — they apply at i
 ## Constraints
 
 - Don't over-engineer. A feature plan is a checklist, not a design doc.
-- Don't update `changelog.md`, `decision_log.md`, or `architecture.md` here — those happen at `/ship`.
+- Don't update `changelog.md`, `decision_log.md`, or `architecture.md` here — those happen at `/ship-it`.
 - Don't create the feature doc if the user is asking for milestone planning. Be explicit about which mode you're in.

@@ -61,7 +61,7 @@ After onboarding completes, suggest the first /plan milestone.
 
 ### After onboarding
 
-- `/plan` the MVP milestone, then `/build` or `/plan` → `/implement` → `/test` → `/ship` per feature.
+- `/plan` the MVP milestone, then `/build` or `/plan` → `/implement` → `/test` → `/ship-it` per feature.
 - When the primitive is consumable, register it in Waygate and (once it exists) in **Codex**, the meta-registry (#18).
 - Prune this brainstorm file in the new repo down to the entry you're building, or delete it once the product spec captures everything — `/new-project` will suggest this at wrap-up.
 

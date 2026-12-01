@@ -77,4 +77,4 @@ Append a "Quick Start" section:
 4. Visit `http://localhost:<port>`
 ```
 
-If no README exists yet, note "README pending — populate during Phase 9 of restructure or in a separate `/ship` pass."
+If no README exists yet, note "README pending — populate during Phase 9 of restructure or in a separate `/ship-it` pass."
